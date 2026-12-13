@@ -2,6 +2,8 @@ import pandas as pd
 import numpy as np
 from pathlib import Path
 
+
+# PRZYGOTOWANIE DANYCH
 DATA_PATH = Path("data/raw")
 phot_dir = DATA_PATH / "phot" / "I"
 
@@ -54,6 +56,10 @@ valid_stars = stars[
     & stars["id"].isin(phot_ids)
 ].copy()
 
+
+
+
+# KRZYWA ZFAZOWANA
 def get_phased_light_curve(star_id):
     star = valid_stars.loc[
         valid_stars["id"] == star_id
@@ -78,3 +84,33 @@ def get_phased_light_curve(star_id):
     ) / period
 
     return light_curve.sort_values("phase")
+
+
+# KRZYWA NIEZFAZOWANA
+def get_unphased_light_curve(star_id):
+
+    light_curve = pd.read_csv(
+        phot_dir / f"{star_id}.dat",
+        sep=r"\s+",
+        header=None,
+        names=["time", "magnitude", "error"]
+    )
+
+    light_curve = light_curve.dropna(
+        subset=["time", "magnitude"]
+    )
+
+    time_min = light_curve["time"].min()
+    time_max = light_curve["time"].max()
+
+    if time_max == time_min:
+        raise ValueError(f"Nieprawidłowy zakres czasu: {star_id}")
+
+    light_curve["normalized_time"] = (
+        (light_curve["time"] - time_min) /
+        (time_max - time_min)
+    )
+
+    return light_curve.sort_values(
+        "normalized_time"
+    ).reset_index(drop=True)
