@@ -4,7 +4,8 @@ from pathlib import Path
 
 
 # PRZYGOTOWANIE DANYCH
-DATA_PATH = Path("data/raw")
+PROJECT_ROOT = Path(__file__).resolve().parent
+DATA_PATH = PROJECT_ROOT / "data" / "raw"
 phot_dir = DATA_PATH / "phot" / "I"
 
 phot_ids = {path.stem for path in phot_dir.glob("*.dat")}
