@@ -9,13 +9,13 @@ Uwaga! Wariant z własnym odtwarzaniem wyników może zająć około 30 minut.
 
 **Wyniki z gotowymi zbiorami danych i modelami:**
 
-1. Zainstaluj Python i Jupyter.
+1. Zainstaluj Python i Jupyter, a także zależnośći z pliku `compare_only_requirements.txt`.
 2. Upewnij się, że w folderze `datasets/` są pliki: `light_curves.pkl` oraz `unphased_light_curves.pkl`, a także w folderze `models/` są pliki: `phased_model.json`, `phased_model_metadata.json`, `unphased_model.json`, `unphased_model_metadata.json`
 3. Uruchom plik `comparison.ipynb` z końcowym porównaniem eksperymentu.
 
 **Odtworzenie zbiorów danych, własne ustawienia i modele:**
 
-1. Zainstaluj Python i Jupyter.
+1. Zainstaluj Python i Jupyter, a także wszystkie zależnośći z pliku `requirements.txt`.
 2. Pobierz dane z: https://ftp.astrouw.edu.pl/ogle/ogle4/OCVS/lmc/ecl/ do `data/raw/` tak, aby istniały:
    - `ident.dat`
    - `ecl.dat`
